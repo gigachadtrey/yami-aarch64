@@ -15,12 +15,12 @@ jobs:
             set -ex
             apk add --no-cache build-base meson ninja pkgconf curl tar xz git \
               wayland-dev wayland-protocols pixman-dev libxkbcommon-dev libxml2-dev glib-dev \
-              cairo-dev pango-dev libpng-dev libinput-dev libdrm-dev hwdata-dev scanelf xkeyboard-config binutils
+              cairo-dev pango-dev libpng-dev libinput-dev libseat-dev eudev-dev libdrm-dev hwdata-dev scanelf xkeyboard-config binutils
             cd /tmp
             curl -fsSL https://gitlab.freedesktop.org/wlroots/wlroots/-/archive/0.19.2/wlroots-0.19.2.tar.gz | tar xz
             cd wlroots-0.19.2
             meson setup build --prefix=/opt/lw --buildtype=release \
-              -Dxwayland=disabled -Dbackends=[] -Drenderers=[] -Dallocators=[] -Dsession=disabled \
+              -Dxwayland=disabled -Dbackends=drm,libinput -Drenderers=[] -Dallocators=[] -Dsession=enabled \
               -Dcolor-management=disabled -Dexamples=false
             ninja -C build install
             cd /tmp
